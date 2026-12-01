@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Funcionários{% endblock %}
+{% block content %}
+<header class="page-header"><div><span class="eyebrow">CADASTROS</span><h1>Funcionários</h1><p class="muted">Gerencie os colaboradores vinculados às entregas.</p></div></header>
+<div class="content-grid">
+<section class="panel form-panel"><h2>Novo funcionário</h2><form method="post" class="stack-form">
+<label>Nome completo</label><input name="nome" required placeholder="Nome do colaborador">
+<label>CPF</label><input name="cpf" required placeholder="Somente números ou formatado">
+<label>Setor</label><input name="setor" required placeholder="Ex.: Produção">
+<label>Cargo</label><input name="cargo" required placeholder="Ex.: Operador">
+<button class="btn primary">Cadastrar funcionário</button></form></section>
+<section class="panel"><div class="panel-heading"><div><h2>Colaboradores cadastrados</h2><p class="muted">O histórico é preservado ao inativar um cadastro.</p></div></div>
+<div class="table-wrap"><table><thead><tr><th>Nome</th><th>CPF</th><th>Setor / Cargo</th><th>Status</th><th></th></tr></thead><tbody>
+{% for f in funcionarios %}<tr><td><b>{{ f.nome }}</b></td><td>{{ f.cpf }}</td><td>{{ f.setor }}<small class="cell-sub">{{ f.cargo }}</small></td><td>{% if f.ativo %}<span class="pill success">Ativo</span>{% else %}<span class="pill neutral">Inativo</span>{% endif %}</td><td>{% if f.ativo %}<form method="post" action="{{ url_for('excluir_funcionario', item_id=f.id) }}" onsubmit="return confirm('Inativar funcionário?')"><button class="btn danger small">Inativar</button></form>{% endif %}</td></tr>{% else %}<tr><td colspan="5" class="empty">Nenhum funcionário cadastrado.</td></tr>{% endfor %}
+</tbody></table></div></section></div>
+{% endblock %}

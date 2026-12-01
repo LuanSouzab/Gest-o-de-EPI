@@ -1,0 +1,5 @@
+STATUS DA VALIDACAO DESTA ENTREGA
+- Arquivos-fonte e templates foram gerados.
+- A sintaxe Python foi verificada com compilação estática.
+- Não foi possível executar testes de integração do Flask neste ambiente de geração, pois a dependência Flask não estava instalada e o ambiente não permitiu acesso à internet para instalá-la.
+- O APÊNDICE B da documentação contém o roteiro de testes que deverá ser executado localmente após instalar requirements.txt.

@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Equipamentos{% endblock %}
+{% block content %}
+<header class="page-header"><div><span class="eyebrow">CADASTROS</span><h1>Equipamentos de proteção</h1><p class="muted">Cadastre EPIs e acompanhe o número e a validade do CA.</p></div></header>
+<div class="content-grid">
+<section class="panel form-panel"><h2>Novo equipamento</h2><form method="post" class="stack-form">
+<label>Descrição</label><input name="descricao" required placeholder="Ex.: Capacete de segurança">
+<label>Fabricante</label><input name="fabricante" required placeholder="Fabricante">
+<label>Número do CA</label><input name="numero_ca" required placeholder="Número do Certificado de Aprovação">
+<label>Validade do CA</label><input type="date" name="validade_ca" min="{{ hoje }}" required>
+<label>Quantidade disponível</label><input type="number" name="quantidade" min="0" value="0" required>
+<button class="btn primary">Cadastrar EPI</button></form></section>
+<section class="panel"><div class="panel-heading"><div><h2>Catálogo de EPIs</h2><p class="muted">A validade é conferida novamente no momento da entrega.</p></div></div>
+<div class="table-wrap"><table><thead><tr><th>Equipamento</th><th>CA</th><th>Validade</th><th>Estoque</th><th>Status</th><th></th></tr></thead><tbody>
+{% for e in epis %}<tr><td><b>{{ e.descricao }}</b><small class="cell-sub">{{ e.fabricante }}</small></td><td>{{ e.numero_ca }}</td><td>{{ e.validade_ca }}</td><td>{{ e.quantidade }}</td><td>{% if not e.ativo %}<span class="pill neutral">Inativo</span>{% elif e.validade_ca < hoje %}<span class="pill danger">CA vencido</span>{% else %}<span class="pill success">Regular*</span>{% endif %}</td><td>{% if e.ativo %}<form method="post" action="{{ url_for('excluir_epi', item_id=e.id) }}" onsubmit="return confirm('Inativar EPI?')"><button class="btn danger small">Inativar</button></form>{% endif %}</td></tr>{% else %}<tr><td colspan="6" class="empty">Nenhum EPI cadastrado.</td></tr>{% endfor %}
+</tbody></table></div><p class="footnote">* Regular significa apenas que a data cadastrada não está vencida; não representa consulta automática à base oficial.</p></section></div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Acesso{% endblock %}
+{% block content %}
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="brand login-brand"><span class="brand-icon">S</span><div><strong>SGEPI</strong><small>Gestão e rastreabilidade de EPIs</small></div></div>
+    <h1>Bem-vindo de volta</h1><p class="muted">Entre para acessar o painel de segurança.</p>
+    <form method="post">
+      <label>Usuário</label><input name="usuario" required autocomplete="username" placeholder="Digite seu usuário">
+      <label>Senha</label><input type="password" name="senha" required autocomplete="current-password" placeholder="Digite sua senha">
+      <button class="btn primary full">Entrar no sistema</button>
+    </form>
+    <div class="demo-hint">Acesso demonstrativo: <b>admin</b> / <b>admin123</b></div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Entregas{% endblock %}
+{% block content %}
+<header class="page-header"><div><span class="eyebrow">MOVIMENTAÇÕES</span><h1>Entregas e devoluções</h1><p class="muted">Registre a entrega de equipamentos e acompanhe as devoluções.</p></div></header>
+<section class="panel delivery-panel"><h2>Registrar nova entrega</h2><form method="post" class="delivery-form">
+<div><label>Funcionário</label><select name="funcionario_id" required><option value="">Selecione um colaborador</option>{% for f in funcionarios %}<option value="{{ f.id }}">{{ f.nome }} — {{ f.setor }}</option>{% endfor %}</select></div>
+<div><label>Equipamento</label><select name="epi_id" id="epi-select" required><option value="">Selecione um EPI</option>{% for e in epis %}<option value="{{ e.id }}">{{ e.descricao }} (CA {{ e.numero_ca }})</option>{% endfor %}</select><small id="ca-feedback" class="field-hint">Selecione um EPI para consultar a validade cadastrada.</small></div>
+<div><label>Quantidade</label><input type="number" name="quantidade" min="1" value="1" required></div>
+<div><label>Observação</label><input name="observacao" placeholder="Opcional"></div>
+<button class="btn primary">Validar e registrar entrega</button>
+</form></section>
+<section class="panel"><div class="panel-heading"><div><h2>Registros de movimentação</h2><p class="muted">Entregas pendentes e devoluções registradas.</p></div></div>
+<div class="table-wrap"><table><thead><tr><th>Funcionário</th><th>EPI</th><th>Data</th><th>Qtd.</th><th>Status</th><th>Ação</th></tr></thead><tbody>
+{% for e in entregas %}<tr><td><b>{{ e.funcionario }}</b></td><td>{{ e.epi }}<small class="cell-sub">CA {{ e.numero_ca }}</small></td><td>{{ e.data_entrega }}</td><td>{{ e.quantidade }}</td><td><span class="pill {% if e.status == 'Entregue' %}success{% else %}neutral{% endif %}">{{ e.status }}</span></td><td>{% if e.status == 'Entregue' %}<form method="post" action="{{ url_for('devolver', item_id=e.id) }}" onsubmit="return confirm('Confirmar devolução deste EPI?')"><label class="damage-label"><input type="checkbox" name="danificado"> Danificado</label><button class="btn secondary small">Registrar devolução</button></form>{% else %}—{% endif %}</td></tr>{% else %}<tr><td colspan="6" class="empty">Nenhuma entrega registrada.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

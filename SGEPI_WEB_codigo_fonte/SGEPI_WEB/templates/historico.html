@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Histórico{% endblock %}
+{% block content %}
+<header class="page-header"><div><span class="eyebrow">CONSULTA</span><h1>Histórico de movimentações</h1><p class="muted">Consulte entregas e devoluções por colaborador ou equipamento.</p></div></header>
+<section class="panel"><form method="get" class="search-form"><input name="q" value="{{ termo }}" placeholder="Buscar por funcionário, CPF ou EPI"><button class="btn primary">Pesquisar</button><a class="btn secondary" href="{{ url_for('historico') }}">Limpar</a></form>
+<div class="table-wrap"><table><thead><tr><th>Funcionário</th><th>CPF</th><th>Equipamento</th><th>CA</th><th>Entrega</th><th>Devolução</th><th>Status</th></tr></thead><tbody>
+{% for e in registros %}<tr><td><b>{{ e.funcionario }}</b></td><td>{{ e.cpf }}</td><td>{{ e.epi }}</td><td>{{ e.numero_ca }}</td><td>{{ e.data_entrega }}</td><td>{{ e.data_devolucao or '—' }}</td><td><span class="pill {% if e.status == 'Entregue' %}success{% else %}neutral{% endif %}">{{ e.status }}</span></td></tr>{% else %}<tr><td colspan="7" class="empty">Nenhum registro encontrado.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

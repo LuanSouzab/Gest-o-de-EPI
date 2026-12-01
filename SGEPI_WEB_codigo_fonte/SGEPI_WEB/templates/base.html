@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}SGEPI{% endblock %} | Gestão de EPIs</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+</head>
+<body>
+{% if session.get('usuario_id') %}
+<aside class="sidebar">
+  <div class="brand"><span class="brand-icon">S</span><div><strong>SGEPI</strong><small>Gestão de EPIs</small></div></div>
+  <nav>
+    <a href="{{ url_for('dashboard') }}">▦ <span>Painel</span></a>
+    <a href="{{ url_for('funcionarios') }}">♙ <span>Funcionários</span></a>
+    <a href="{{ url_for('epis') }}">▣ <span>Equipamentos</span></a>
+    <a href="{{ url_for('entregas') }}">⇄ <span>Entregas e devoluções</span></a>
+    <a href="{{ url_for('historico') }}">◷ <span>Histórico</span></a>
+  </nav>
+  <div class="sidebar-bottom"><small>Conectado como</small><strong>{{ session.get('usuario_nome') }}</strong><a href="{{ url_for('logout') }}">Sair da conta ↗</a></div>
+</aside>
+{% endif %}
+<main class="{% if session.get('usuario_id') %}main-content{% else %}login-main{% endif %}">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}<div class="alerts">{% for category, message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+  <footer>SGEPI · Projeto Integrador ADS · {{ ano_atual }} <span>Protótipo acadêmico</span></footer>
+</main>
+</body></html>
